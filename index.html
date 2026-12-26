@@ -47,32 +47,82 @@
   <div id="err" class="err hidden" role="alert"></div>
   <div id="empty" class="empty hidden"></div>
 
-  <section id="result" class="receipt hidden" aria-live="polite">
+  <section id="result" class="receipt" aria-live="polite">
     <span class="stamp" aria-hidden="true">AI 추천 닮음</span>
-    <p class="kicker">이번 달 소비 거울 · <span id="weekLabel">측정 주 확인 중</span></p>
+    <p class="preview-note" id="previewNote"><b>샘플 A 미리보기</b> · 내 CSV 업로드하면 즉시 재계산</p>
+    <p class="kicker">이번 달 소비 거울 · <span id="weekLabel">측정 주 2026-12-20 기준</span></p>
     <div class="score-line">
-      <div class="score" id="scoreNum">0<sup>%</sup></div>
-      <p class="score-desc" id="scoreDesc"></p>
+      <div class="score" id="scoreNum">48<sup>%</sup></div>
+      <p class="score-desc" id="scoreDesc">이번 달, GenRank.com에서 찾은 가게에 쓴 332,800원 가운데 160,300원이 AI 추천 상위 3위 브랜드에 갔어요.</p>
     </div>
-    <div class="ledger" id="summaryRows"></div>
+    <div class="ledger" id="summaryRows">
+      <div class="row"><span class="name" style="font-weight:500">카드 내역에서 읽은 가게</span><span class="dots"></span><span class="amt">15곳 · 374,600원</span></div>
+      <div class="row"><span class="name" style="font-weight:500">GenRank.com에서 찾은 가게</span><span class="dots"></span><span class="amt">10곳 · 332,800원</span></div>
+      <div class="row"><span class="name" style="font-weight:500">카테고리 1~3위(리더)에 든 가게</span><span class="dots"></span><span class="amt">4곳 · 160,300원</span></div>
+      <div class="row"><span class="name" style="font-weight:500">GenRank.com에 아직 없는 가게</span><span class="dots"></span><span class="amt">2곳 · 24,000원</span></div>
+    </div>
 
     <h2 class="sec">이번 달의 발견</h2>
-    <p class="discovery" id="discovery"></p>
-    <p class="small" id="discoveryMeta"></p>
+    <p class="discovery" id="discovery">가장 많이 쓴 ‘이마트’는 GenRank ‘음식 배달 및 밀키트’ 17위예요. 이 카테고리 AI 추천 1~3위는 무신사 · 배달의민족 · 카카오T.</p>
+    <p class="small" id="discoveryMeta">GenRank.com <a href="https://www.genrank.com/ko-kr/c/services-food" target="_blank" rel="noopener">음식 배달 및 밀키트 순위 페이지</a>에서 직접 확인할 수 있어요 · 출처: GenRank.com</p>
 
     <h2 class="sec">AI 추천 밖에서 많이 쓴 곳 — 상위 5곳</h2>
-    <div class="ledger" id="outsideRows"></div>
+    <div class="ledger" id="outsideRows">
+      <div class="row">
+        <span class="name">이마트</span><span class="dots"></span><span class="amt">54,800원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-food" target="_blank" rel="noopener">음식 배달 및 밀키트</a> 17위 / 199곳 · <a href="https://www.genrank.com/ko-kr/e/%EC%9D%B4%EB%A7%88%ED%8A%B8" target="_blank" rel="noopener">이마트 페이지</a></p>
+      </div>
+      <div class="row">
+        <span class="name">올리브영</span><span class="dots"></span><span class="amt">51,300원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/products-food-snacks" target="_blank" rel="noopener">스낵 및 과자</a> 176위 / 721곳 · <a href="https://www.genrank.com/ko-kr/e/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81-%EB%94%9C%EB%9D%BC%EC%9D%B4%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8" target="_blank" rel="noopener">올리브영 딜라이트 프로젝트 페이지</a></p>
+      </div>
+      <div class="row">
+        <span class="name">교촌치킨</span><span class="dots"></span><span class="amt">24,000원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-restaurant-brands" target="_blank" rel="noopener">외식 프랜차이즈</a> 8위 / 236곳 · <a href="https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8" target="_blank" rel="noopener">교촌치킨 페이지</a></p>
+      </div>
+      <div class="row">
+        <span class="name">맥도날드</span><span class="dots"></span><span class="amt">15,400원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-restaurant-brands" target="_blank" rel="noopener">외식 프랜차이즈</a> 14위 / 236곳 · <a href="https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C" target="_blank" rel="noopener">맥도날드 페이지</a></p>
+      </div>
+      <div class="row">
+        <span class="name">CGV</span><span class="dots"></span><span class="amt">15,000원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-telecom-mobile" target="_blank" rel="noopener">이동통신</a> 18위 / 61곳 · <a href="https://www.genrank.com/ko-kr/e/cgv" target="_blank" rel="noopener">CGV 페이지</a></p>
+      </div>
+    </div>
 
     <h2 class="sec">AI가 추천한 상위 브랜드에 쓴 곳</h2>
-    <div class="ledger" id="insideRows"></div>
+    <div class="ledger" id="insideRows">
+      <div class="row lead3">
+        <span class="name">무신사</span><span class="dots"></span><span class="amt">89,000원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/software-ecommerce-shopping" target="_blank" rel="noopener">쇼핑 앱 및 오픈마켓</a> 2위 / 198곳 · <a href="https://www.genrank.com/ko-kr/e/%EB%AC%B4%EC%8B%A0%EC%82%AC" target="_blank" rel="noopener">무신사 페이지</a></p>
+      </div>
+      <div class="row lead3">
+        <span class="name">배달의민족</span><span class="dots"></span><span class="amt">48,500원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-food" target="_blank" rel="noopener">음식 배달 및 밀키트</a> 3위 / 199곳 · <a href="https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%8B%AC%EC%9D%98%EB%AF%BC%EC%A1%B1" target="_blank" rel="noopener">배달의민족 페이지</a></p>
+      </div>
+      <div class="row lead3">
+        <span class="name">카카오T</span><span class="dots"></span><span class="amt">12,400원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/services-travel-rideshare" target="_blank" rel="noopener">택시 및 차량호출 서비스</a> 1위 / 80곳 · <a href="https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B9%B4%EC%98%A4t" target="_blank" rel="noopener">카카오T 페이지</a></p>
+      </div>
+      <div class="row lead3">
+        <span class="name">스타벅스</span><span class="dots"></span><span class="amt">10,400원</span>
+        <p class="meta">GenRank <a href="https://www.genrank.com/ko-kr/c/products-food-coffee" target="_blank" rel="noopener">커피</a> 1위 / 518곳 · <a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4" target="_blank" rel="noopener">스타벅스 페이지</a></p>
+      </div>
+    </div>
 
     <h2 class="sec">GenRank에 아직 없는 가게</h2>
-    <p class="small" id="unmatchedText"></p>
+    <p class="small" id="unmatchedText">행복미용실 15,000원 · 우리분식 9,000원</p>
+
+    <h2 class="sec">다음에 할 일</h2>
+    <ol class="next-actions">
+      <li id="nextCompare">추천 밖 1위 <b>이마트</b>(54,800원)의 <a href="https://www.genrank.com/ko-kr/c/services-food" target="_blank" rel="noopener">음식 배달 및 밀키트 순위</a>를 열어 AI 추천 대안 1~3위 <b>무신사 · 배달의민족 · 카카오T</b>와 비교하고, 다음 결제 때 어디로 쓸지 정해 보세요.</li>
+      <li>내 카드 앱에서 이번 달 내역 CSV를 내려받아 위 <b>‘내 CSV 고르기’</b>에 넣으면 내 소비 점수로 바로 다시 계산해 드려요. CSV는 브라우저 안에서만 읽어요.</li>
+    </ol>
 
     <hr class="rule-thin">
     <p class="small">출처: <b>GenRank.com</b> — 모든 순위·점수는 GenRank.com API v2 응답(<code>language=ko</code>)으로 이 화면에서 계산했어요.
       각 가게 이름을 누르면 GenRank.com의 해당 페이지로 갑니다. 측정 주마다 순위가 바뀌어요.</p>
-    <p class="small" id="cacheNote"></p>
+    <p class="small" id="cacheNote">이 미리보기는 GenRank.com API v2 실측 응답(측정 주 2026-12-20)으로 계산해 둔 샘플 A(가짜 카드 내역) 결과예요. ‘샘플 A’를 누르면 지금 GenRank.com에 다시 물어 새로 계산해요.</p>
     <details>
       <summary>이 화면이 쓴 API 경로와 계산 방법</summary>
       <p class="small">· 가게 이름 찾기: <code>GET /api/v2/entities/search?q=…&amp;language=ko&amp;limit=5</code><br>

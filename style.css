@@ -73,6 +73,8 @@ bar i { display: block; height: 100%; background: var(--ink); width: 0; transiti
 .score sup { font-size: 40px; letter-spacing: 0; vertical-align: 26px; font-weight: 700; }
 .score-desc { font-size: 18px; color: var(--ink-soft); max-width: 330px; }
 .badge { display: inline-block; font-size: 12.5px; border: 1px solid var(--ink); padding: 1px 8px; border-radius: 2px; letter-spacing: .04em; }
+.preview-note { display: inline-block; font-size: 13px; color: var(--stamp); border: 1.5px dashed var(--stamp); background: #fdf1ee; padding: 3px 10px; margin: 0 0 10px; letter-spacing: -.01em; line-height: 1.45; max-width: 100%; }
+.preview-note b { font-weight: 700; }
 .badge.week { background: var(--ink); color: var(--paper); }
 .stamp { position: absolute; right: 20px; top: 18px; color: var(--stamp); border: 2px solid var(--stamp); padding: 3px 9px; font-size: 13px; transform: rotate(-4deg); letter-spacing: .08em; font-weight: 700; }
 
@@ -87,6 +89,11 @@ bar i { display: block; height: 100%; background: var(--ink); width: 0; transiti
 
 h2.sec { font-size: 15px; letter-spacing: .1em; color: var(--mute); margin: 30px 0 6px; font-weight: 700; }
 .discovery { border-left: 3px solid var(--stamp); padding: 4px 0 4px 14px; font-size: 18px; margin: 10px 0 4px; }
+.next-actions { margin: 8px 0 4px; padding-left: 1.3em; font-size: 15.5px; color: var(--ink); }
+.next-actions li { margin: 0 0 8px; padding-left: 2px; }
+.next-actions li::marker { font-weight: 700; color: var(--stamp); }
+.next-actions a, .discovery a, .row .meta a { overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
 .small { font-size: 13.5px; color: var(--mute); }
 .err { margin-top: 20px; border: 1.5px solid var(--stamp); padding: 14px 16px; background: #fdf1ee; }
 .err b { display: block; margin-bottom: 4px; }
@@ -97,8 +104,24 @@ footer.foot .src { font-weight: 700; color: var(--ink); }
 details summary { cursor: pointer; font-size: 14px; color: var(--ink-soft); }
 .sr { position: absolute; left: -9999px; }
 @media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 14px 16px 48px; }
+  h1 { font-size: 30px; line-height: 1.15; }
+  h1 .small { display: block; margin-left: 0; margin-top: 4px; font-size: 13px; }
+  .top nav { font-size: 13px; }
+  .rule { margin-top: 10px; }
+  .lead { font-size: 18px; margin: 12px 0 4px; }
+  .sublead { display: none; }
+  .drop { padding: 14px 12px; }
+  .drop .big { font-size: 16px; margin-bottom: 4px; }
+  .drop .small { font-size: 13px; margin-bottom: 6px; }
+  .btnrow { gap: 6px; margin-top: 8px; }
+  button.btn, label.btn { font-size: 14px; padding: 8px 12px; }
+  .privacy { font-size: 12px; margin-top: 8px; }
+  .receipt { margin-top: 16px; padding: 18px 14px 14px; }
   .score { font-size: 78px; letter-spacing: -3px; }
-  h1 { font-size: 32px; }
-  .receipt { padding: 20px 16px 16px; }
+  .score-desc { font-size: 16px; max-width: none; }
   .stamp { position: static; display: inline-block; transform: none; margin-bottom: 6px; }
+  .preview-note { display: block; }
+  .next-actions { font-size: 15px; padding-left: 1.15em; }
 }

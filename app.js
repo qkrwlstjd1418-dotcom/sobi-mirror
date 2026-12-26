@@ -196,10 +196,33 @@
     return div;
   }
 
+  // '다음에 할 일' — 결과 영수증 하단의 행동 안내 한 줄을 실제 결과에 맞게 다시 쓴다.
+  function setNextAction(outside, leaders) {
+    const el = $("nextCompare");
+    if (!el) return;
+    const o = outside && outside[0];
+    const top3 = (leaders || []).slice(0, 3).map((l) => l.entity.name);
+    if (!o) {
+      el.textContent = leaders && leaders.length
+        ? "이번 달 찾은 가게가 모두 AI 추천 1~3위 안에 들었어요. 내 CSV를 바꿔 넣어 다른 달 소비도 비교해 보세요."
+        : "내 카드 내역 CSV를 넣으면 AI 추천 1~3위 브랜드와 내 지출을 바로 비교해 드려요.";
+      return;
+    }
+    const cat = o.bestCategory;
+    const catPart = cat
+      ? '의 <a href="' + catLink(cat.key) + '" target="_blank" rel="noopener">' + esc(cat.name) + " 순위</a>"
+      : "";
+    const altPart = top3.length
+      ? "AI 추천 대안 1~3위 <b>" + esc(top3.join(" · ")) + "</b>와 비교하고,"
+      : 'GenRank.com <a href="' + entLink(o.entity.slug) + '" target="_blank" rel="noopener">가게 페이지</a>에서 AI 추천 대안과 비교하고,';
+    el.innerHTML = "추천 밖 1위 <b>" + esc(o.display) + "</b>(" + won(o.amount) + ")" + catPart + "를 열어 " + altPart + " 다음 결제 때 어디로 쓸지 정해 보세요.";
+  }
+
   function render(result) {
     clearErr();
     const { merchants, matched, leaders, outside, unmatched, week, score, totalMatched, totalLeaders, totalSpend, cachedHits } = result;
     $("result").classList.remove("hidden");
+    const pn = $("previewNote"); if (pn) pn.classList.add("hidden");
     $("weekLabel").textContent = week ? ("측정 주 " + week + " 기준") : "측정 주 확인 중";
     $("scoreNum").innerHTML = (score == null ? "–" : Math.round(score * 100)) + "<sup>%</sup>";
     $("scoreDesc").textContent = score == null
@@ -245,6 +268,7 @@
       ? unmatched.slice(0, 8).map((m) => m.display + " " + won(m.total)).join(" · ") + (unmatched.length > 8 ? " … 외 " + (unmatched.length - 8) + "곳" : "")
       : "없어요. 물어본 가게를 모두 GenRank.com에서 찾았어요.";
     $("cacheNote").textContent = cachedHits > 0 ? ("저장해 둔 응답 " + cachedHits + "건을 다시 썼어요. 새 주 측정(한국어 지수는 일요일 00:00 시작)이 나오면 다시 읽어요.") : "이번 응답을 브라우저에 6시간 저장해 두고, 새 주 측정이 나오면 다시 읽어요.";
+    setNextAction(outside, leaders);
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
