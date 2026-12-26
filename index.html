@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소비 거울 — 내 지출은 AI 추천을 얼마나 닮았나 | GenRank.com 데이터</title>
+<meta name="description" content="이번 달 카드 내역 CSV를 넣으면, 내가 돈을 쓴 가게 중 GenRank.com의 AI 추천 상위 3위 브랜드가 몇 곳인지, AI가 추천하지 않은 곳에 얼마를 썼는지 한 장으로 보여 드려요. 파일은 브라우저 안에서만 읽어요.">
+<meta property="og:title" content="소비 거울 — 내 지출은 AI 추천을 얼마나 닮았나">
+<meta property="og:description" content="이번 달 카드 내역을 넣으면 AI 추천과 얼마나 닮았는지 보여 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sobi-mirror.pages.dev/">
+<meta property="og:image" content="https://sobi-mirror.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sobi-mirror.pages.dev/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>소비 거울<span class="small">내 지출은 AI 추천을 얼마나 닮았나</span></h1>
+    <nav><a href="#how">어떻게 계산하나</a> · <a href="/c/places-cafes">카테고리별 순위</a></nav>
+  </header>
+  <hr class="rule">
+
+  <p class="lead">이번 달 카드 내역을 넣으면, <b>AI 추천과 얼마나 닮았는지</b> 보여 드려요.</p>
+  <p class="sublead">월말 일요일 저녁, 카드 앱에서 내려받은 이번 달 내역 CSV를 손에 든 그 순간을 위해 만들었어요.
+    파일은 이 브라우저 안에서만 읽고, 어디로도 올리지 않아요.</p>
+
+  <div class="drop" id="drop">
+    <p class="big">카드 내역 CSV를 여기에 끌어다 놓거나</p>
+    <p class="small">거래일 · 가맹점명 · 이용금액 열이 있는 파일이면 돼요</p>
+    <div class="btnrow">
+      <label class="btn filebtn">내 CSV 고르기<input type="file" id="file" accept=".csv,text/csv"></label>
+      <button class="btn ghost" id="sampleA">샘플 A (가짜 데이터)</button>
+      <button class="btn ghost" id="sampleB">샘플 B</button>
+    </div>
+    <p class="privacy">파일 내용은 서버로 보내지 않아요. 인터넷 요청은 가게 이름을 GenRank.com에 물어보는 것뿐이에요.</p>
+  </div>
+
+  <div class="progress hidden" id="progress" aria-live="polite">
+    <span id="progText">확인 중…</span>
+    <bar><i id="progBar"></i></bar>
+  </div>
+
+  <div id="err" class="err hidden" role="alert"></div>
+  <div id="empty" class="empty hidden"></div>
+
+  <section id="result" class="receipt hidden" aria-live="polite">
+    <span class="stamp" aria-hidden="true">AI 추천 닮음</span>
+    <p class="kicker">이번 달 소비 거울 · <span id="weekLabel">측정 주 확인 중</span></p>
+    <div class="score-line">
+      <div class="score" id="scoreNum">0<sup>%</sup></div>
+      <p class="score-desc" id="scoreDesc"></p>
+    </div>
+    <div class="ledger" id="summaryRows"></div>
+
+    <h2 class="sec">이번 달의 발견</h2>
+    <p class="discovery" id="discovery"></p>
+    <p class="small" id="discoveryMeta"></p>
+
+    <h2 class="sec">AI 추천 밖에서 많이 쓴 곳 — 상위 5곳</h2>
+    <div class="ledger" id="outsideRows"></div>
+
+    <h2 class="sec">AI가 추천한 상위 브랜드에 쓴 곳</h2>
+    <div class="ledger" id="insideRows"></div>
+
+    <h2 class="sec">GenRank에 아직 없는 가게</h2>
+    <p class="small" id="unmatchedText"></p>
+
+    <hr class="rule-thin">
+    <p class="small">출처: <b>GenRank.com</b> — 모든 순위·점수는 GenRank.com API v2 응답(<code>language=ko</code>)으로 이 화면에서 계산했어요.
+      각 가게 이름을 누르면 GenRank.com의 해당 페이지로 갑니다. 측정 주마다 순위가 바뀌어요.</p>
+    <p class="small" id="cacheNote"></p>
+    <details>
+      <summary>이 화면이 쓴 API 경로와 계산 방법</summary>
+      <p class="small">· 가게 이름 찾기: <code>GET /api/v2/entities/search?q=…&amp;language=ko&amp;limit=5</code><br>
+      · 가게의 카테고리 순위: <code>GET /api/v2/entities/{id}/overview?language=ko</code> → <code>categories[].rank / total</code><br>
+      · 측정 주: <code>GET /api/v2/runs?language=ko&amp;weeks=1</code><br>
+      · <b>AI 추천 닮은 소비 점수</b> = GenRank.com 카테고리 순위 <b>1~3위</b>에 오른 가게에 쓴 금액 ÷ GenRank.com에서 찾은 가게에 쓴 금액.<br>
+      · 순위는 품질·판매 순위가 아니라 AI 답변에 이름이 오른 빈도로 매긴 GenRank.com의 점수예요.</p>
+    </details>
+  </section>
+
+  <section id="how">
+    <h2 class="sec">어떻게 계산하나</h2>
+    <ol class="small" style="font-size:15px;color:var(--ink-soft)">
+      <li>카드 내역 CSV를 브라우저 안에서 읽어 가게별로 금액을 합산해요. 파일은 어디로도 보내지 않아요.</li>
+      <li>금액이 큰 가게부터 12곳의 이름을 GenRank.com API에 물어, 같은 가게를 찾아요.</li>
+      <li>찾은 가게가 GenRank.com의 어느 카테고리에서 몇 위인지 확인해요.</li>
+      <li>1~3위(그 카테고리에서 AI 답변이 가장 많이 부른 브랜드)에 쓴 돈이 내 지출의 몇 %인지 세어요.</li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p><span class="src">출처: GenRank.com</span> · 소비 거울은 GenRank.com 개발·영상 공모전 2027 개발 트랙 출품작이에요.
+      순위를 품질이나 판매 순위처럼 말하지 않아요. GenRank.com은 이 작품을 보증하지 않아요.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

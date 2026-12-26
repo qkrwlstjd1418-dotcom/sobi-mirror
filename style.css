@@ -1,0 +1,104 @@
+/* 소비 거울 — 영수증 흑백 팔레트. 이 서비스를 위해 정한 색은 종이·검정·한 줄의 도장 빨강뿐. */
+:root {
+  --paper: #f4f2ed;
+  --paper-deep: #eae6dd;
+  --ink: #171614;
+  --ink-soft: #4d4a44;
+  --line: #cfc9bc;
+  --line-soft: #e2ddd2;
+  --stamp: #b5321f;
+  --mute: #7a756b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--stamp); }
+
+header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font-family: "Nanum Myeongjo", "Noto Serif KR", serif; font-size: 40px; letter-spacing: -0.5px; margin: 0; font-weight: 800; }
+h1 .small { font-size: 15px; font-family: inherit; letter-spacing: 0; color: var(--mute); font-weight: 400; margin-left: 10px; }
+.top nav { font-size: 14px; color: var(--mute); }
+.rule { border: 0; border-top: 2px solid var(--ink); margin: 14px 0 0; }
+.rule-thin { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
+
+.lead { font-size: 21px; margin: 22px 0 6px; letter-spacing: -0.2px; }
+.sublead { color: var(--ink-soft); margin: 0 0 22px; }
+
+.drop {
+  border: 2px dashed var(--ink-soft);
+  background: #fbfaf6;
+  border-radius: 4px;
+  padding: 26px 22px;
+  text-align: center;
+  transition: background .15s;
+}
+.drop.over { background: var(--paper-deep); }
+.drop p { margin: 0 0 10px; }
+.drop .big { font-size: 19px; font-weight: 700; }
+.btnrow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+button.btn, label.btn {
+  display: inline-block; font: inherit; font-size: 15px; padding: 9px 16px;
+  border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 3px; cursor: pointer;
+}
+button.btn.ghost, label.btn.ghost { background: transparent; color: var(--ink); }
+button.btn:disabled { opacity: .45; cursor: default; }
+label.filebtn input { display: none; }
+.privacy { font-size: 13.5px; color: var(--mute); margin-top: 12px; }
+
+/* progress */
+.progress { margin: 22px 0 0; font-size: 15px; color: var(--ink-soft); }
+bar { display: block; height: 6px; background: var(--line-soft); border-radius: 0; overflow: hidden; margin-top: 6px; }
+bar i { display: block; height: 100%; background: var(--ink); width: 0; transition: width .2s; }
+
+/* receipt */
+.receipt { margin-top: 26px; background: #fffdf8; border: 1.5px solid var(--ink); padding: 26px 26px 20px; position: relative; }
+.receipt::before, .receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 8px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px);
+}
+.receipt::before { top: -5px; }
+.receipt::after { bottom: -5px; }
+.receipt .kicker { font-size: 13px; letter-spacing: .12em; color: var(--mute); margin: 0; }
+.score-line { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 4px 0 2px; }
+.score { font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; font-size: 104px; line-height: 1; font-weight: 700; letter-spacing: -4px; }
+.score sup { font-size: 40px; letter-spacing: 0; vertical-align: 26px; font-weight: 700; }
+.score-desc { font-size: 18px; color: var(--ink-soft); max-width: 330px; }
+.badge { display: inline-block; font-size: 12.5px; border: 1px solid var(--ink); padding: 1px 8px; border-radius: 2px; letter-spacing: .04em; }
+.badge.week { background: var(--ink); color: var(--paper); }
+.stamp { position: absolute; right: 20px; top: 18px; color: var(--stamp); border: 2px solid var(--stamp); padding: 3px 9px; font-size: 13px; transform: rotate(-4deg); letter-spacing: .08em; font-weight: 700; }
+
+.ledger { margin-top: 14px; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 7px 0; border-bottom: 1px dashed var(--line-soft); }
+.row .name { flex: 0 1 auto; font-weight: 700; min-width: 4em; word-break: keep-all; overflow-wrap: anywhere; }
+.row .dots { flex: 1 1 30px; min-width: 24px; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+.row .amt { flex: 0 0 auto; font-family: ui-monospace, "Courier New", monospace; font-size: 16px; white-space: nowrap; }
+.row .meta { flex: 0 0 100%; font-size: 13.5px; color: var(--mute); margin: 0; }
+.row .meta a { color: var(--ink-soft); }
+.row.lead3 .name::before { content: "● "; color: var(--stamp); font-size: 11px; vertical-align: 2px; }
+
+h2.sec { font-size: 15px; letter-spacing: .1em; color: var(--mute); margin: 30px 0 6px; font-weight: 700; }
+.discovery { border-left: 3px solid var(--stamp); padding: 4px 0 4px 14px; font-size: 18px; margin: 10px 0 4px; }
+.small { font-size: 13.5px; color: var(--mute); }
+.err { margin-top: 20px; border: 1.5px solid var(--stamp); padding: 14px 16px; background: #fdf1ee; }
+.err b { display: block; margin-bottom: 4px; }
+.empty { margin-top: 20px; border: 1.5px solid var(--ink-soft); padding: 14px 16px; }
+footer.foot { margin-top: 40px; border-top: 2px solid var(--ink); padding-top: 12px; font-size: 14px; color: var(--ink-soft); }
+footer.foot .src { font-weight: 700; color: var(--ink); }
+.hidden { display: none !important; }
+details summary { cursor: pointer; font-size: 14px; color: var(--ink-soft); }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 560px) {
+  .score { font-size: 78px; letter-spacing: -3px; }
+  h1 { font-size: 32px; }
+  .receipt { padding: 20px 16px 16px; }
+  .stamp { position: static; display: inline-block; transform: none; margin-bottom: 6px; }
+}

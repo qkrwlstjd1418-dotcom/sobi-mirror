@@ -1,0 +1,22 @@
+# 로컬 전용 — 개인정보·제출 메모 (공개 저장소에 넣지 않음)
+SUBMISSION.md
+
+# 빌드 산출물 / 배포 임시
+dist/
+.wrangler/
+node_modules/
+
+# 로컬 환경·비밀 (키는 절대 커밋하지 않는다)
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*.secret
+
+# OS / 편집기 / 캐시
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
